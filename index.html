@@ -58,13 +58,25 @@
 
 </div>
 
-<article class="letter">
+<div class="letter-wrap">
+
+<button class="letter-open-button" type="button" aria-expanded="false" aria-controls="letter-content">
+
+<span class="letter-open-label" aria-live="polite">Ouvre-moi...</span>
+
+<span class="letter-open-arrow" aria-hidden="true">↓</span>
+
+</button>
+
+<article class="letter" id="letter">
+
+<div class="letter-content" id="letter-content" aria-hidden="true">
 
 <span class="letter-stamp" aria-hidden="true">♡</span>
 
 <p class="letter-date">Le plus beau Noël, c'est celui où tu me parle</p>
 
-<div class="editable letter-text" contenteditable="true" spellcheck="true" data-save="letter" aria-label="Ma lettre pour toi">
+<div class="letter-text">
 
 <p>Mon p'tit cœur,</p>
 
@@ -76,11 +88,25 @@
 
 </div>
 
-<p class="letter-signoff">Pour toujours à tes côtés <span aria-hidden="true">♡</span></p>
+<p class="letter-signoff">De la part du top 3 de ta liste, mais qui t'aime plus que tous les autres... <span aria-hidden="true">♡</span></p>
+
+</div>
+
+<div class="letter-envelope" aria-hidden="true">
+
+<span class="letter-envelope-copy">Une petite surprise pour toi</span>
+
+<span class="letter-envelope-seal">♡</span>
+
+<div class="letter-envelope-pocket"></div>
+
+<div class="letter-envelope-flap"></div>
+
+</div>
 
 </article>
 
-<p class="edit-hint"><span aria-hidden="true">✎</span> Tu peux cliquer sur les textes pour les personnaliser.</p>
+</div>
 
 </section>
 
@@ -93,7 +119,7 @@
 
 <h2 id="envelopes-title">Trois petites enveloppes</h2>
 
-<p>Chacune cache un mot doux… choisis-en une.</p>
+<p>Chacune cache des vérités… choisis-en une.</p>
 
 </div>
 
@@ -114,7 +140,7 @@
 
 <div class="note" id="note-1" hidden>
 
-<p class="editable" contenteditable="true" spellcheck="true" data-save="note-1" aria-label="Mot doux pour les moments où tu as besoin d’un câlin">Même à distance, ferme les yeux et imagine mes bras autour de toi. Je t’envoie le plus grand câlin du monde. Tu es aimé·e, toujours. 🫂</p>
+<p>Même à distance, ferme les yeux et imagine mes bras autour de toi. Je t’envoie le plus grand câlin du monde. Je sais pas, te prendre dans mes bras, te serrer aussi fort que je peux, rester 1 minute, 1 heure, 1 nuit, 1 an, autour de toi, avec toi, que toi. Tu es aimée, tu le seras toujours. 🫂</p>
 
 </div>
 
@@ -127,7 +153,7 @@
 
 <span class="envelope-icon" aria-hidden="true">✿</span>
 
-<span class="envelope-label">À ouvrir quand tu veux sourire</span>
+<span class="envelope-label">À ouvrir quand tu te sens mal</span>
 
 <span class="envelope-hint">Ouvre-moi <span aria-hidden="true">↗</span></span>
 
@@ -135,7 +161,7 @@
 
 <div class="note" id="note-2" hidden>
 
-<p class="editable" contenteditable="true" spellcheck="true" data-save="note-2" aria-label="Mot doux pour te faire sourire">Petit rappel : tu es ma personne préférée. Même quand tu piques les couvertures. Surtout quand tu piques les couvertures. 😘</p>
+<p>Petit rappel : tu es ma personne préférée. Je suis connecté a toi, tu es mon tout. Dit-toi que même si ça va pas, même si tu sens vide, épuisée, je serais toujours là pour toi. Il te suffit d'un message, un appel, et je serais à toi. Je pense tout le temps a toi p'tit coeur 😘</p>
 
 </div>
 
@@ -148,7 +174,7 @@
 
 <span class="envelope-icon" aria-hidden="true">☼</span>
 
-<span class="envelope-label">À ouvrir quand tu penses à nous</span>
+<span class="envelope-label">À ouvrir si tu penses a moi</span>
 
 <span class="envelope-hint">Ouvre-moi <span aria-hidden="true">↗</span></span>
 
@@ -156,7 +182,7 @@
 
 <div class="note" id="note-3" hidden>
 
-<p class="editable" contenteditable="true" spellcheck="true" data-save="note-3" aria-label="Mot doux à propos de nous">Mon moment préféré, c’est rarement un grand événement. C’est juste nous deux, à rire pour rien, et à être exactement là où on veut être. ❤️</p>
+<p>Tu penses a moi là ? J'attends ton message, vas-y aller envoie moi un message. Tu as peur de me déranger ? Nan surtout pas, je t'ai dit, j'arrive pas a penser a autre chose que toi, si je reçoit ton message ma journée devient une journée incroyable.❤️</p>
 
 </div>
 
@@ -171,9 +197,19 @@
 
 <span class="ending-heart" aria-hidden="true">♡</span>
 
-<p class="editable ending-message" contenteditable="true" spellcheck="true" data-save="ending" aria-label="Mon dernier petit mot">Et le plus beau cadeau, c’est de t’avoir dans ma vie.</p>
+<p class="ending-message">Et le plus beau cadeau, c’est de t’avoir dans ma vie.</p>
 
 <span class="ending-flourish" aria-hidden="true">✦ · ✧ · ✦</span>
+
+<a class="ending-link" href="question.html">
+
+<span class="ending-link-icon" aria-hidden="true">♡</span>
+
+<span>D'ailleurs, j'ai une question...</span>
+
+<span class="ending-link-arrow" aria-hidden="true">↗</span>
+
+</a>
 
 </section>
 
@@ -183,48 +219,7 @@
 <footer>Fait avec tout mon amour <span aria-hidden="true">♥</span></footer>
 
 
-<script>
-
-const editableTexts = document.querySelectorAll("[data-save]");
-
-
-editableTexts.forEach((element) => {
-
-const key = `noel-cadeau-${element.dataset.save}`;
-
-const savedText = localStorage.getItem(key);
-
-if (savedText !== null) element.textContent = savedText;
-
-
-element.addEventListener("input", () => {
-
-localStorage.setItem(key, element.innerText);
-
-});
-
-});
-
-
-document.querySelectorAll(".envelope").forEach((envelope) => {
-
-envelope.addEventListener("click", () => {
-
-const note = document.getElementById(envelope.getAttribute("aria-controls"));
-
-const isOpening = envelope.getAttribute("aria-expanded") !== "true";
-
-envelope.setAttribute("aria-expanded", String(isOpening));
-
-note.hidden = !isOpening;
-
-envelope.classList.toggle("is-open", isOpening);
-
-});
-
-});
-
-</script>
+<script src="script.js" defer></script>
 
 </body>
 
