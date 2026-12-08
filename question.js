@@ -4,15 +4,11 @@ if (navigationEntry?.type === "reload") {
   window.location.replace("index.html");
 } else {
   const answerArea = document.querySelector(".answer-area");
-  const yesButton = document.querySelector(".answer-yes");
   const noButton = document.querySelector("#no-button");
-
-  yesButton.addEventListener("click", () => {
-    window.location.href = "merci.html";
-  });
 
   noButton.addEventListener("click", () => {
     const areaRect = answerArea.getBoundingClientRect();
+    const yesButton = document.querySelector(".answer-yes");
     const yesRect = yesButton.getBoundingClientRect();
     const maxLeft = answerArea.clientWidth - noButton.offsetWidth;
     const maxTop = answerArea.clientHeight - noButton.offsetHeight;
