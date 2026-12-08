@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee7">
+  <meta name="description" content="Un dernier petit mot plein d’amour pour Océana.">
+  <title>Merci, mon cœur ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7eee7;
+      --ink: #3c302d;
+      --muted: #8c7770;
+      --wine: #9c4752;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 8%, #fffdf9 0, transparent 34rem),
+        radial-gradient(ellipse at 0% 85%, #f0dfd6a8 0, transparent 28rem),
+        var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .thank-you-card {
+      position: relative;
+      width: min(100%, 650px);
+      padding: clamp(38px, 8vw, 72px) clamp(24px, 8vw, 72px);
+      border: 1px solid #eadbd0;
+      border-radius: 24px;
+      background: #fffaf5eF;
+      box-shadow: 0 24px 80px #6045391c;
+      text-align: center;
+      animation: card-arrive 850ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .thank-you-card::before,
+    .thank-you-card::after {
+      position: absolute;
+      color: #c8986b;
+      content: "✦";
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+    .thank-you-card::before { top: 28px; left: 32px; font-size: 22px; }
+    .thank-you-card::after { right: 32px; bottom: 28px; color: var(--wine); font-size: 18px; animation-delay: .6s; }
+
+    .heart {
+      display: grid;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 26px;
+      place-items: center;
+      border: 1px solid #e8c9c0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff8f2, #f3ddd5);
+      box-shadow: 0 10px 24px #9c47521c;
+      color: var(--wine);
+      font-size: 36px;
+      animation: heartbeat 1.5s ease-in-out 850ms infinite;
+    }
+
+    .kicker {
+      margin: 0 0 13px;
+      color: var(--wine);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(42px, 9vw, 66px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+    h1 em { color: var(--wine); font-weight: 500; }
+
+    .message {
+      max-width: 430px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .signature {
+      margin: 28px 0 0;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+    }
+
+    .back-link {
+      display: inline-flex;
+      margin-top: 34px;
+      padding: 12px 19px;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #d9c4b8;
+      border-radius: 30px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .back-link:hover { transform: translateY(-2px); background: white; }
+    .back-link:focus-visible { outline: 3px solid #9c475280; outline-offset: 4px; }
+
+    .floating-heart {
+      position: fixed;
+      z-index: -1;
+      bottom: -40px;
+      color: #bd7d7b;
+      opacity: 0;
+      animation: float-up var(--duration, 7s) linear var(--delay, 0s) infinite;
+      pointer-events: none;
+    }
+    .floating-heart:nth-of-type(1) { left: 12%; --duration: 8s; --delay: -2s; font-size: 20px; }
+    .floating-heart:nth-of-type(2) { left: 28%; --duration: 9s; --delay: -6s; font-size: 13px; }
+    .floating-heart:nth-of-type(3) { right: 22%; --duration: 8.5s; --delay: -4s; font-size: 18px; }
+    .floating-heart:nth-of-type(4) { right: 9%; --duration: 10s; --delay: -1s; font-size: 14px; }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(24px) scale(.96); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.12); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.08); }
+    }
+    @keyframes twinkle { from { opacity: .45; transform: scale(.8) rotate(-12deg); } to { opacity: 1; transform: scale(1.15) rotate(12deg); } }
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(0) rotate(-10deg); }
+      15% { opacity: .65; }
+      85% { opacity: .5; }
+      100% { opacity: 0; transform: translateY(-115vh) rotate(25deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <span class="floating-heart" aria-hidden="true">♡</span>
+  <span class="floating-heart" aria-hidden="true">♥</span>
+  <span class="floating-heart" aria-hidden="true">♡</span>
+  <span class="floating-heart" aria-hidden="true">♥</span>
+
+  <main class="thank-you-card">
+    <span class="heart" aria-hidden="true">♥</span>
+    <p class="kicker">La plus belle réponse</p>
+    <h1>Merci, mon <em>cœur.</em></h1>
+    <p class="message">Tu viens de rendre mon Noël encore plus beau. Merci de m’aimer, de faire partie de ma vie et de rendre chaque jour un peu plus merveilleux. J’ai tellement hâte de vivre encore plein de beaux moments avec toi.</p>
+    <p class="signature">Je t’aime fort, Océana. ♡</p>
+    <a class="back-link" href="index.html"><span aria-hidden="true">♡</span> Revoir ton petit cadeau</a>
+  </main>
+</body>
+</html>
