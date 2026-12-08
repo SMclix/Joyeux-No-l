@@ -7,6 +7,10 @@ if (navigationEntry?.type === "reload") {
   const yesButton = document.querySelector(".answer-yes");
   const noButton = document.querySelector("#no-button");
 
+  yesButton.addEventListener("click", () => {
+    window.location.href = "merci.html";
+  });
+
   noButton.addEventListener("click", () => {
     const areaRect = answerArea.getBoundingClientRect();
     const yesRect = yesButton.getBoundingClientRect();
